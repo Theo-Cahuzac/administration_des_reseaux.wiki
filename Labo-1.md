@@ -39,6 +39,61 @@ Like the pdf : when prompted, we assigned the following configuration to the WAN
 
 After setting up the interfaces, we skipped the remaining steps until pfSense installation was complete.
 
-Once PfSense is installed and running, we will proceed to configure the internal interfaces and test connectivity between the components of our infrastructure.
+Once PfSense is installed and running, we will assign each interface to a different network (LAN, WAN, OPT1)
+
+<img width="895" height="438" alt="Capture d'écran 2025-10-22 150651" src="https://github.com/user-attachments/assets/db7a9e88-5f2f-4b8d-b4da-99cf431bf305" />
+
+And we need to type y (yes) to continue the configuration process.
+
+the next interface looks like this : 
+
+<img width="896" height="535" alt="Capture d'écran 2025-10-22 151022" src="https://github.com/user-attachments/assets/d778352d-2b13-4058-9fed-4fccaf5c39e9" />
+
+The newt step is to Assign ip addresses, to do so w'll select the 2 options and enter 2 in the console.
+
+The ip address for the different interfaces : 
+- WAN interface : 172.31.90.14/24 (14 is the Group id)
+- LAN interface : 192.31.90.254/24 (=> it is the gateway for our local network, when given the choice to set it as default, enter "y").
+- OPT1
+
+Enter n for all choices (revert http, dhcp, etc.) except to set the gateway as default-gateway, and never activate dhcp anywhere.
+
+Once finished with WAN, you are back to the choice screen, this time we will configure the lan, enter 2 and then 2 again to select the LAN interface.
+
+The ip addresse for the LAN is 172.31.80.214/24 (once again, 14 is the group id)
+And type n for erverything else (except when they ask for a subnet, put 24)
+
+Your screen should look like this now (with a different number instead of 14 in the ip addresses)
+<img width="879" height="501" alt="Capture d'écran 2025-10-22 152650" src="https://github.com/user-attachments/assets/464847b8-19a7-42ce-af86-fa9208e5db1a" />
 
 
+
+Now that the basics are covered, we can access the GUI of the firewall and configure it.
+
+In order to complete the next steps, we need to be on a EPHEC computer like said before.
+We can either be at the EPHEC or use a virtual desktop (we are going to use that).
+
+first, make a rdp connection to access the correct jump server : 
+
+<img width="900" height="410" alt="Capture d'écran 2025-10-22 153422" src="https://github.com/user-attachments/assets/441ecff9-db8a-4064-a8e2-3ecafd6120f0" />
+
+then we enter the correct infos
+<img width="915" height="850" alt="Capture d'écran 2025-10-22 153436" src="https://github.com/user-attachments/assets/a5dd4f47-3da0-4e5f-8888-3edd2f64436c" />
+
+and then we can enter the firewall ip in the browser to access the firewall
+<img width="959" height="892" alt="Capture d'écran 2025-10-22 153508" src="https://github.com/user-attachments/assets/5ed3aa78-b175-4730-8130-8bc6ea1c4b49" />
+
+onc connected we can see this : 
+<img width="962" height="905" alt="Capture d'écran 2025-10-22 153845" src="https://github.com/user-attachments/assets/890a0a85-6071-4703-8bb0-4f04cdbf995c" />
+
+
+Configuration : 
+to access internet, we need to configure a VLAN interface (because we use a virtual machine)
+to do so, we need to go to Interfaces/Assignements/VLANs and create a VLAN 140 (14 = group id) as the VLAN tag, and put OPT1 as the parent interface
+
+Go back to Interfaces/Assignements and add the newly created interface, then click on it (OPT2) and select the "enable interface" option.
+Then select "Static ipv4" for the "IPV4 Configuration Type" option. And enter a static ipv4 address : 10.14.0.254/24 (do not forget the /24).
+Save and do not forget to apply the changes.
+
+Go to Firewall/Rules, select OPT2 and create a new rule. For the protocol select "any"
+now let's go to Services/DHCP server, select the option "enable DHCP server on the interface OPT2" and for the address pool range => 10.14.0.50 - 10.14.0.100
