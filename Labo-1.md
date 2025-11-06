@@ -4,7 +4,7 @@
 **Task**: Create the network schema
 
 
-## How to complete de first lab : 
+## How to complete the first lab : 
 Before diving into the setup, we first need to access the virtual machine on the hypervisor using proxmox.
 
 There are 2 possible ways to do this : 
