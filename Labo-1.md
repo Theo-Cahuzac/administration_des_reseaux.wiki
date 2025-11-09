@@ -97,3 +97,28 @@ Save and do not forget to apply the changes.
 
 Go to Firewall/Rules, select OPT2 and create a new rule. For the protocol select "any"
 now let's go to Services/DHCP server, select the option "enable DHCP server on the interface OPT2" and for the address pool range => 10.14.0.50 - 10.14.0.100
+
+
+Now that our pfSense firewall is properly configured, we need to set up our Proxmox network. 
+
+Firstly, we will set up the “linux bridge”. To do this, go to the network tab in the hypervisor: Create a new Linux Bridge named vmnets with the following settings:  
+
+No IP address assigned 
+VLAN aware: enabled 
+Bridge port: Select the physical interface connected to the stuVmNet network 
+The configuration is not directly applied, so click the “Apply configuration” on the top to apply it. 
+
+<img width="535" height="292" alt="image" src="https://github.com/user-attachments/assets/ee1ae30a-9c55-49d6-8c9e-6b445025fe8b" />
+
+After this, we will set up the ZFS storage. To do this: Go to Disks → ZFS tab. 
+
+Create a ZFS volume using the two available disks 
+
+This will provide redundant storage. 
+
+<img width="488" height="271" alt="image" src="https://github.com/user-attachments/assets/c77d55cc-107e-421f-8863-6918a4205954" />
+
+
+After, click on download from URL and paste the Debian ISO image. 
+
+<img width="410" height="144" alt="image" src="https://github.com/user-attachments/assets/5c1e9e82-a3d5-4780-b063-9696fe23b588" />
