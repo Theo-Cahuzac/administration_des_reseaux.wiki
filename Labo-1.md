@@ -99,6 +99,8 @@ Go to Firewall/Rules, select OPT2 and create a new rule. For the protocol select
 now let's go to Services/DHCP server, select the option "enable DHCP server on the interface OPT2" and for the address pool range => 10.14.0.50 - 10.14.0.100
 
 
+
+
 Now that our pfSense firewall is properly configured, we need to set up our Proxmox network. 
 
 Firstly, we will set up the “linux bridge”. To do this, go to the network tab in the hypervisor: Create a new Linux Bridge named vmnets with the following settings:  
