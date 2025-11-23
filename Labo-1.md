@@ -1,7 +1,13 @@
-## Our Infrastructure : 
-**Status** : in progress
+Team members : 
+- Théo Cahuzac
+- Bastien Eloin
+- Nathan Brico
+- Robin Clarembaux
 
-**Task**: Create the network schema
+
+## Our Infrastructure : 
+
+<img width="1393" height="693" alt="image" src="https://github.com/user-attachments/assets/b860752b-e400-4730-8509-75ff9bafa6c7" />
 
 
 ## How to complete the first lab : 
