@@ -124,3 +124,29 @@ This will provide redundant storage.
 After, click on download from URL and paste the Debian ISO image. 
 
 <img width="410" height="144" alt="image" src="https://github.com/user-attachments/assets/5c1e9e82-a3d5-4780-b063-9696fe23b588" />
+
+
+
+### Validation 
+To check if we did everything the rigth way,we create a linux vlan with the name vmNet.140 and the ip address 10.14.0.253/24
+<img width="751" height="448" alt="Capture d&#39;écran 2025-11-23 144335" src="https://github.com/user-attachments/assets/280a5b3d-380b-4ee9-8e2a-b08cb1966a74" />
+
+And now we test if we can ping 10.14.0.254 
+<img width="1540" height="670" alt="Capture d&#39;écran 2025-11-23 144504" src="https://github.com/user-attachments/assets/a26cd1d2-cc56-41b3-8689-684f11069ef8" />
+
+
+### Virtual machine 
+And finally, the virutal machine. 
+we can now deploy the first virtual machine. From proxmox gui, select "create vm" and use these specs :  8 GB VirtIO disk,  network bridge vmnets with VLAN tag 140. Disable the VM firewall for now.
+
+<img width="940" height="695" alt="Capture d&#39;écran 2025-11-23 115401" src="https://github.com/user-attachments/assets/0e5f29c5-86f9-46c3-89cd-4977eea5d20e" />
+
+***
+
+Then install debian 13 and check if it can reach internet :
+<img width="1588" height="762" alt="Capture d&#39;écran 2025-11-23 143731" src="https://github.com/user-attachments/assets/f87b5abf-33b1-411d-90eb-f6b50116eaf3" />
+
+
+
+
+
