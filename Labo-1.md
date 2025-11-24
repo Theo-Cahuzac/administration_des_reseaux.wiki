@@ -10,6 +10,27 @@ Team members :
 <img width="1393" height="693" alt="image" src="https://github.com/user-attachments/assets/b860752b-e400-4730-8509-75ff9bafa6c7" />
 
 
+### fwns1401
+
+| Name       | IPv4           | MAC address          |
+|------------|----------------|-----------------------|
+| stuMgm     | 172.31.80.214  | bc:24:11:D5:27:9F     |
+| stuWan     | 172.31.90.14   | bc:24:11:4D:C1:25     |
+| stuVmNet   | /              | bc:24:11:09:02:23     |
+| vmnets.140 | 10.14.0.254    |                       |
+
+
+### hyp1401
+
+| Name       | IPv4          | MAC address          |
+|------------|---------------|-----------------------|
+| stuMgm     | 172.31.80.14  | bc:24:11:85:98:1E     |
+| stuMig     | /             | bc:24:11:78:91:46     |
+| stuVmNet   | /             | bc:24:11:41:bc:86     |
+| vmnets.140 | 10.14.0.253   |                       |
+| stuSan     | /             | bc:24:11:17:E1:DD     |
+
+
 ## How to complete the first lab : 
 Before diving into the setup, we first need to access the virtual machine on the hypervisor using proxmox.
 
