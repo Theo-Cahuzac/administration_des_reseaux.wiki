@@ -15,6 +15,15 @@ Team members :
 | bc:24:11:AA:14:05     | ens19     | hyp1402     | stuVmNets      |
 
 
+Quick look at what the network is going to look like once the labo 2 is finished. 
+
+<img width="1073" height="606" alt="Capture d&#39;écran 2025-11-25 104419" src="https://github.com/user-attachments/assets/3c284558-8cf8-437e-88a2-8600f095da97" />
+
+
+***
+
+
+
 ### Prerequisite : 
 We had to install another debian vm, but we didn't have enough space for a full 8go GUI debian, so we installed a basic debian without GUI.
 For the second proxmox, nothing too difficult. The only thing is to give it the IP -> 172.31.80.114/24 and put the ip address on the **Mgmt bridge**, not the lan.
