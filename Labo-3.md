@@ -14,92 +14,23 @@ before installing a windows server, we need to make some space in the storage. I
 
 
 Installation
-📘 Documentation : Déploiement d'un Contrôleur de Domaine Active Directory
-1. Introduction
-Ce document détaille la mise en œuvre d'une infrastructure Active Directory (AD) sous Windows Server. L'objectif est de déployer un Contrôleur de Domaine, de configurer les services DNS et de structurer l'annuaire (OU, Utilisateurs, Groupes).
 
-Environnement : Virtualisation sur Proxmox.
 
-Système d'exploitation : Windows Server.
+<img width="1356" height="841" alt="Capture d&#39;écran 2025-12-07 214524" src="https://github.com/user-attachments/assets/06c0506f-51a6-476d-a9e7-411c05d7c3fe" />
+<img width="1370" height="854" alt="Capture d&#39;écran 2025-12-07 214346" src="https://github.com/user-attachments/assets/72943f76-e2bd-4141-8f43-9383a285ab31" />
+<img width="1400" height="865" alt="Capture d&#39;écran 2025-12-07 213506" src="https://github.com/user-attachments/assets/8955c056-915a-4a57-a266-0b27b6b38fab" />
+<img width="1353" height="838" alt="Capture d&#39;écran 2025-12-07 211334" src="https://github.com/user-attachments/assets/68c8c98b-499a-478b-893c-4c96364eacce" />
+<img width="1442" height="865" alt="Capture d&#39;écran 2025-12-07 210835" src="https://github.com/user-attachments/assets/dce971a2-2dfc-4b9a-9b6c-f02af55d5bb5" />
+<img width="1345" height="838" alt="Capture d&#39;écran 2025-12-07 210658" src="https://github.com/user-attachments/assets/16796abd-5bee-4016-b2fc-f0728076adf8" />
+<img width="1366" height="862" alt="Capture d&#39;écran 2025-12-07 210449" src="https://github.com/user-attachments/assets/e2c34aae-c1e2-43e8-8c87-a24fe7ac4f3c" />
+<img width="435" height="376" alt="Capture d&#39;écran 2025-12-07 172659" src="https://github.com/user-attachments/assets/2a988aca-5760-465d-8f02-3a2f5ed6ad8d" />
+<img width="414" height="477" alt="Capture d&#39;écran 2025-12-07 171938" src="https://github.com/user-attachments/assets/1c88ea70-78d8-48de-aa1a-17934790bbf4" />
+<img width="1288" height="865" alt="Capture d&#39;écran 2025-12-07 171630" src="https://github.com/user-attachments/assets/97aafdf6-96eb-4159-b547-3bddfad53fd0" />
+<img width="3431" height="1274" alt="Capture d&#39;écran 2025-12-07 171033" src="https://github.com/user-attachments/assets/d62131ef-fb40-4e18-a00b-3d6c92e93d19" />
+<img width="1366" height="852" alt="Capture d&#39;écran 2025-12-07 230100" src="https://github.com/user-attachments/assets/f218a858-c768-4161-9f61-e370953f08ca" />
+<img width="1365" height="846" alt="Capture d&#39;écran 2025-12-07 223637" src="https://github.com/user-attachments/assets/7badf74b-f88f-427f-b6d6-2adfc4e0fb85" />
+<img width="3431" height="1198" alt="Capture d&#39;écran 2025-12-07 221812" src="https://github.com/user-attachments/assets/1c4f5747-0e82-48ed-974c-300a6b43e826" />
+<img width="1432" height="870" alt="Capture d&#39;écran 2025-12-07 215108" src="https://github.com/user-attachments/assets/86142527-28ba-4465-996e-aa2865c5d982" />
+<img width="777" height="554" alt="Capture d&#39;écran 2025-12-07 215106" src="https://github.com/user-attachments/assets/891c60f9-2b4a-4cc5-b161-059ef974a3bc" />
 
-Réseau : IP Statique.
-
-2. Environnement de Virtualisation (Proxmox)
-La machine virtuelle (VM) hébergeant Windows Server a été identifiée et démarrée depuis l'hyperviseur Proxmox (hyp-03).
-
-<img width="1400" alt="Vue d'ensemble Proxmox" src="https://github.com/user-attachments/assets/fb17f97f-34e0-4130-a592-0d8dce1d4231" />
-
-Accès à la console de la VM pour débuter la configuration : <img width="1400" alt="Console Proxmox" src="https://github.com/user-attachments/assets/c73a82a7-200e-4680-a345-1c3e4905b1db" />
-
-3. Préparation du Serveur
-Avant d'installer les rôles, le serveur doit être correctement identifié et adressé sur le réseau.
-
-3.1 Configuration IP Statique
-Un Contrôleur de Domaine nécessite impérativement une adresse IP fixe pour assurer la résolution DNS stable pour les clients.
-
-IP : 10.14.0.240
-
-<img width="1288" alt="Configuration IP Serveur Local" src="https://github.com/user-attachments/assets/667a73a2-908b-4c1b-b1be-9f85a5cde32c" />
-
-3.2 Renommage du Serveur
-Le serveur a été renommé SRV-AD pour respecter les conventions de nommage, remplaçant le nom généré aléatoirement par Windows.
-
-<img width="414" alt="Changement nom ordinateur" src="https://github.com/user-attachments/assets/24d02755-386e-4b51-adc3-c50e68b4972a" />
-
-Vérification des propriétés système avant redémarrage : <img width="435" alt="Propriétés Système" src="https://github.com/user-attachments/assets/b3b513ea-eb49-407e-9c68-27bc3000ae40" />
-
-4. Installation du Rôle AD DS
-Via le Gestionnaire de Serveur, nous avons ajouté le rôle Active Directory Domain Services.
-
-Sélection du rôle dans l'assistant : <img width="1345" alt="Ajout Rôle AD DS" src="https://github.com/user-attachments/assets/9760c90a-7f4e-456a-a4d7-4ff72c155052" />
-
-Confirmation et installation des fonctionnalités requises : <img width="1442" alt="Confirmation installation" src="https://github.com/user-attachments/assets/51c3bfcb-3d04-4929-a5bc-a056cdf847f0" />
-
-Une fois l'installation terminée, une notification (drapeau jaune) apparaît pour signaler qu'une configuration supplémentaire est requise.
-
-<img width="1353" alt="Notification Post-Déploiement" src="https://github.com/user-attachments/assets/879f5328-7e15-4784-9a33-b76dfc7afdb0" />
-
-5. Promotion du Serveur (Dcpromo)
-Cette étape configure le serveur en tant que Contrôleur de Domaine.
-
-5.1 Création de la Forêt
-S'agissant du premier serveur, nous choisissons l'option "Add a new forest".
-
-Nom de domaine racine : mycompany.local
-
-<img width="1400" alt="Création nouvelle forêt" src="https://github.com/user-attachments/assets/debcc453-e220-4d2e-9597-d260de148396" />
-
-5.2 Options DNS et NetBIOS
-L'assistant configure le serveur DNS. Un avertissement concernant la délégation DNS apparaît (comportement normal pour une zone racine).
-
-<img width="1370" alt="Options DNS" src="https://github.com/user-attachments/assets/cd8e9edd-9d64-4ee1-ad51-a905b208a566" />
-
-Le nom NetBIOS (nom court) est généré automatiquement : MYCOMPANY.
-
-<img width="1432" alt="Options NetBIOS" src="https://github.com/user-attachments/assets/cb2869f2-c59c-4e43-b456-a6737db5aaa9" />
-
-5.3 Validation
-Vérification des prérequis avant l'installation finale et le redémarrage automatique.
-
-<img width="777" alt="Vérification prérequis" src="https://github.com/user-attachments/assets/1c792e08-73b5-442f-bc4f-26905f301704" />
-
-6. Gestion des Objets (Utilisateurs et Groupes)
-Après redémarrage, l'administration s'effectue via la console Active Directory Users and Computers (ADUC).
-
-6.1 Création d'un Utilisateur
-Création de l'utilisateur Groupe 14 dans une Unité Organisationnelle (OU) dédiée (testOU).
-
-UPN : groupe14@mycompany.local
-
-<img width="1356" alt="Création Utilisateur" src="https://github.com/user-attachments/assets/075d5ac7-d65f-4ded-ba8a-88bfd8630277" />
-
-6.2 Structuration Finale
-Mise en place des bonnes pratiques : création d'un groupe de sécurité (groupeTest) et organisation dans l'OU.
-
-<img width="1365" alt="Console ADUC Finale" src="https://github.com/user-attachments/assets/0140b07d-4c11-4a8d-818f-75429d8e39c3" />
-
-7. Validation Finale
-Le serveur est opérationnel. Le gestionnaire de serveur confirme que les services AD DS et DNS sont actifs (en vert).
-
-<img width="1366" alt="Dashboard Final" src="https://github.com/user-attachments/assets/a7739960-eaef-44f4-ac04-ddcfada0b64d" />
 
