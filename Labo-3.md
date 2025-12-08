@@ -10,7 +10,7 @@ before installing a windows server, we need to make some space in the storage. I
 <img width="379" height="265" alt="Capture d&#39;écran 2025-11-25 135532" src="https://github.com/user-attachments/assets/da7a9067-9b59-42d0-891f-c6924cc2d7b4" />
 
 
-<img width="1366" height="852" alt="image" src="https://github.com/user-attachments/assets/aeb9f25a-4a0a-4a32-b3f3-a837f4eed169" />
+
 
 
 Installation
