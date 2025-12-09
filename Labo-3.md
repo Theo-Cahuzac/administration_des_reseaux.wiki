@@ -97,27 +97,12 @@ We continue until we can click the install button.
 
 ---
 
-## 5. Domain Controller Promotion (DCPROMO Equivalent)
-Now we check the Organization units and we will create an OU "groups" because the OU "users" and "computers" already exists.
+## 5. Creating an Organizational Unit, Group and User
+Now we check the Organization units and we will create an OU "groups" because the OU "users" and "computers" already exists. (on the dashboard, click on tools and click on "Active directory Users and Computers"
 We create the OU Groups, inside we create a group. then in the OU Users we create our user and we add him to the group recently created.
 
 
+<img width="457" height="515" alt="Capture d&#39;écran 2025-12-09 200225" src="https://github.com/user-attachments/assets/b1577f62-038e-4674-8a88-fd5e6b2dbe30" />
 
 
-## 6. Gestion des Utilisateurs et Groupes
-Après redémarrage, l'administration se fait via la console **ADUC**.
 
-**Création d'un Utilisateur :**
-Configuration de l'utilisateur `Groupe 14` avec l'identifiant `groupe14@mycompany.local`.
-<img width="800" alt="Create User" src="https://github.com/user-attachments/assets/075d5ac7-d65f-4ded-ba8a-88bfd8630277" />
-
-**Structure Finale (OU, Groupes, Utilisateurs) :**
-Vue de la console montrant l'OU `testOU`, le groupe de sécurité et l'utilisateur créés.
-<img width="800" alt="ADUC Final View" src="https://github.com/user-attachments/assets/0140b07d-4c11-4a8d-818f-75429d8e39c3" />
-
----
-
-## 7. Validation Finale
-Le tableau de bord du Gestionnaire de Serveur confirme que tous les services (AD DS, DNS, File Services) sont actifs et sains (en vert).
-
-<img width="100%" alt="Final Dashboard" src="https://github.com/user-attachments/assets/a7739960-eaef-44f4-ac04-ddcfada0b64d" />
