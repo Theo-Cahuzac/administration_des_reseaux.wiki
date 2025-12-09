@@ -40,12 +40,13 @@ Before doing anything we need to go in the file explorer, go in the disk D: and 
 
 Assign a static IP address to the Domain COntroller.
 We configure : 
-- IP address 10.14.0.240/24
+- IP address 10.14.0.239/24
 - Gateway : 10.14.0.254
-- DNS server : 10.14.0.240 (we will configure the DNS later)
+- DNS server : 10.14.0.239 (we will configure the DNS later)
 
 We also renamed the server using a meaningful hostname (must be set before promoting the machine).
 
+TODO : change the screenshot with one that has the correct ip address.
 <img width="600" alt="System Properties" src="https://github.com/user-attachments/assets/b3b513ea-eb49-407e-9c68-27bc3000ae40" />
 
 ---
@@ -104,5 +105,28 @@ We create the OU Groups, inside we create a group. then in the OU Users we creat
 
 <img width="457" height="515" alt="Capture d&#39;écran 2025-12-09 200225" src="https://github.com/user-attachments/assets/b1577f62-038e-4674-8a88-fd5e6b2dbe30" />
 
+---
+
+As for now, we will go on the other windows server VM (the client). The procedure to install the vm is the same as the first VM.
+Like the first VM, we give him a static ip (10.14.0.240/24, same gateway, same DNS).
+To add the second vm in the domain, we need to go to "local server" (like when we change the name of the pc) and click on change workgroup/domain then put the domain name, enter the credentials and we are accepted in the domain.
+To test if it worked, we can log into the client server with the previously created user (theo or stu14).
+<img width="787" height="522" alt="Capture d&#39;écran 2025-12-09 210415" src="https://github.com/user-attachments/assets/c159b586-3574-4229-9b3d-9db7a16e36af" />
+
+4 ## Domain Management
 
 
+TODO : GPO (NPT, password, rdp)
+
+
+
+1. What does the acronym "fsmo" stand for in this course? Briefly explain the
+associated concept.
+
+2. What is a GPO? What is it for?
+=>  Group Policy Objet, set of rules and configurations automaticly applied to users and groups of a domain. To restraint, grant access, etc. to certain users.
+
+3. In User Groups, what is the difference between a Security Group and a Distribution
+Group? What are the possible scopes of a Security Group and what does each
+scope mean?
+=> A security group is used to assign permissions to ressources in an Active Directory, for exemple it can be used to gives access to files or apply other Group policies. "A distribution group is intended exclusively for email distribution to multiple users simultaneously and cannot be used to grant permissions or access rights."
