@@ -114,14 +114,55 @@ To test if it worked, we can log into the client server with the previously crea
 <img width="787" height="522" alt="Capture d&#39;écran 2025-12-09 210415" src="https://github.com/user-attachments/assets/c159b586-3574-4229-9b3d-9db7a16e36af" />
 
 4 ## Domain Management
+In order to set GPO we need to go back to the "Tools" next to the flag > group policy management > right click on "Domain Controller" > "Create a GPO in this domain, and Link it here" and name it as you like. Then right click on your new GPO and select "edit". Now you are in the group policy management editor, you will go to Computer Configuration > Policies > Administrative Templates > System > Windows Time Service > Time Providers
+There you can follow the screenshots who shows what to do.
+
+<img width="784" height="718" alt="Capture d&#39;écran 2025-12-13 115753" src="https://github.com/user-attachments/assets/c394bdae-22be-4331-9b3a-59fff0f9790d" />
 
 
-TODO : GPO (NPT, password, rdp)
+***
+
+
+For the Password complexity policy, instead of uptting the GPO on the domain controller we need to put the GPO on the domain because it needs to be global. In order to achieve this we will go to the "group policy management" tab > mycompany.local, right click then click on edit.
+You are back in the group policy management editor, then go to Computer Configuration > Policies > Windows Settings > Security Settings > Account Policies > Password Policy. Once there anything can be changed to maximize security, for example we can change the number of password remembered or the maximum days someone can keep the same password.
+
+
+<img width="899" height="646" alt="Capture d&#39;écran 2025-12-13 120927" src="https://github.com/user-attachments/assets/5281c4c7-0c36-4baa-bd5d-94586ccca71a" />
+
+***
+
+
+The last GPO we need to set up is to allow RDP connection for all members of the "Students" group, to do so we need 2 things : 
+- Allow RDP connection
+- give the right “Allow log on through Remote Desktop Services” to the student group
+
+Once again we go in the "group management policy" tab, right click on the OU that has the computers. Create a GPO in this domain, and Link it here.
+
+Computer Configuration > Policies > Administrative Templates > Windows Components > Remote Desktop Services > Remote Desktop Session Host > Connections
+click on "Allow users to connect remotely using Remote Desktop Services" and select "enable"
+
+Go to Computer Configuration > Policies > Windows Settings > Security Settings > Local Policies > User Rights Assignment click on "Allow log on through Remote Desktop Services" then add a group like on the screenshot.
+
+<img width="889" height="635" alt="Capture d&#39;écran 2025-12-13 122517" src="https://github.com/user-attachments/assets/e45b0774-364e-4c2b-87ce-f62e5082a876" />
 
 
 
-1. What does the acronym "fsmo" stand for in this course? Briefly explain the
+***
+
+
+"gpupdate /force" on a client machine, then try an rdp connection using a user in "group14".
+
+
+
+
+
+***
+
+
+1. What does the acronym "fsmo" stand for in this course? Briefly explain the 
 associated concept.
+
+FSMO stands for flexible single master operation. It means that even though domain controller are multi-users and share commons basics (data base for objects), some of them needs to have unique roles. Two of them are unique in the whole forest (schema master and domain naming master) while the other 3 just need to be unique in their domain (RID master, PDC emulator, Infrastructure Master)
 
 2. What is a GPO? What is it for?
 =>  Group Policy Objet, set of rules and configurations automaticly applied to users and groups of a domain. To restraint, grant access, etc. to certain users.
@@ -130,3 +171,7 @@ associated concept.
 Group? What are the possible scopes of a Security Group and what does each
 scope mean?
 => A security group is used to assign permissions to ressources in an Active Directory, for exemple it can be used to gives access to files or apply other Group policies. "A distribution group is intended exclusively for email distribution to multiple users simultaneously and cannot be used to grant permissions or access rights."
+
+***
+
+***
