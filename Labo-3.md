@@ -4,6 +4,16 @@ Team members :
 - Nathan Brico
 - Robin Clarembaux
 
+
+Configuration after this lab : 
+
+<img width="1220" height="764" alt="Capture d&#39;écran 2025-12-13 134905" src="https://github.com/user-attachments/assets/ac8198d0-0afb-436f-b3e6-312fa0d1d97e" />
+
+
+
+***
+
+
 ### Preriquisite 
 before installing a windows server, we need to make some space in the storage. In order to do that we will wipe the ZFS disk and create a directory in the hyps1401 and the datacenter
 
