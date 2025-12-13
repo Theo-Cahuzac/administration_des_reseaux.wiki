@@ -115,7 +115,7 @@ To test if it worked, we can log into the client server with the previously crea
 
 4 ## Domain Management
 In order to set GPO we need to go back to the "Tools" next to the flag > group policy management > right click on "Domain Controller" > "Create a GPO in this domain, and Link it here" and name it as you like. Then right click on your new GPO and select "edit". Now you are in the group policy management editor, you will go to Computer Configuration > Policies > Administrative Templates > System > Windows Time Service > Time Providers
-There you can follow the screenshots who shows what to do.
+There you can follow the screenshots who shows what to do. (not on the screenshot but still needs "Enable windows NTP client" and "Enable Windows NTP server"
 
 <img width="784" height="718" alt="Capture d&#39;écran 2025-12-13 115753" src="https://github.com/user-attachments/assets/c394bdae-22be-4331-9b3a-59fff0f9790d" />
 
