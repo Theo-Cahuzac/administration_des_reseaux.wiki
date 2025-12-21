@@ -68,3 +68,47 @@ When we move the object (user in this case) the object is not imeddiately update
 Before transfering FMSO roles : 
 <img width="750" height="362" alt="Capture d&#39;écran 2025-12-21 112756" src="https://github.com/user-attachments/assets/05e6ea9e-8c6c-4047-a690-39e5adc08b7a" />
 
+After : 
+
+
+### Steps
+
+On the second DC, open the terminal and enter theses commands :
+
+```
+ntdsutil
+roles
+connections
+connect to server DC2
+quit
+transfer rid master
+transfer pdc
+quit
+quit
+```
+Confirm each transfer when prompted.
+
+
+To verify : `netdom query fsmo`
+
+
+**Questions**
+
+1. Impacts of Each FSMO Role Crashing
+
+**Schema Master**
+- Cannot modify the schema (add, remove anything)
+
+**Domain Naming Master**
+- Cannot create or delete any domain in the forest
+
+
+**RID Master**
+- Cannot create new user/group when the local pool is empty
+
+**PDC Emulator**
+- Password changes are not replicated immediatly
+- Time synchronization issues
+
+**Infrastructure Master**
+- Issues referencing object between domains
