@@ -1,3 +1,8 @@
+Team members : 
+- Théo Cahuzac
+- Bastien Eloin
+- Nathan Brico
+- Robin Clarembaux
 
 
 ## Prerequisite : 
