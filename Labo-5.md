@@ -276,3 +276,33 @@ sudo -u librenms ./poller.php -h all
 Adding the Proxmox Host
 
 To monitor the actual Proxmox hypervisor, the same SNMP installation steps are followed directly on the host. SNMP connectivity is verified using snmpwalk, then the IP address is added in LibreNMS.
+
+
+
+## "_Produce a synthesis of SNMP related concepts in particular_"
+### 1.OID and MIB
+
+MIB or Management Information base is a structured, hierarchical database that defines managed objet in a network device when monitoring with SNMP. 
+OID or Object Identifier indentify objects in the MIB. It is a unique path that identify a precise object (exemple : 1.3.6.1.2.1.1.5.0)
+
+### Authentication and community
+In SNMPv1 an v2 the manager and the agent use a password to authentificate each other but it is not encrypted so it is not realy secured. This password is the community string.
+There is the public community and private community. Public being read-only and private is read-write
+
+### The benefits of SNMPv3
+SNMPv3 replace all of that with : 
+- users
+- passwords
+- encryption
+
+No more communities
+
+
+### SNMP Traps
+
+There is SNMP GET/WALK where the manager ask the agent what's going on and then there is SNMP Trap where the agent alerts the manager on its own (automatic). A good exemple of that would be if the CPU is throttling then the agent would send a trap to the manager to alert of this situation.
+Trap = OID + details + severity
+
+bibliography : 
+https://www.paessler.com/it-explained/what-is-an-snmp-community-string
+https://www.paessler.com/it-explained/snmp-mibs-and-oids-an-overview#what-are
