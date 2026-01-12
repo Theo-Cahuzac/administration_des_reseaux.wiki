@@ -233,6 +233,17 @@ sysContact YourName you@example.com
 
 Restart SNMP and verify its status
 
+Before finishing we need to set firewall rules otherwise snmp and Icmp won't work, go to Firewall > Rules and select the interface where LibreNMS is located. Add the following rules : 
+
+
+It is simpler to create an alias and put it instead of the ip address 
+
+
+Action | Proto | Source | Port | Destination | Port | Description
+-- | -- | -- | -- | -- | -- | --
+Pass | UDP | IP LibreNMS | * | IP Proxmox Nodes | 161 (SNMP) | 
+Pass | ICMP | IP LibreNMS | * | IP Proxmox Nodes | * | 
+
 
 
 Using the following command confirms that SNMP communication is working correctly across all machines:
