@@ -93,6 +93,12 @@ quit
 ```
 Confirm each transfer when prompted.
 
+ou faire avec le GUI pour transferer les rôles (au niveau du domaine)
+<img width="826" height="710" alt="Capture d&#39;écran 2026-01-12 180104" src="https://github.com/user-attachments/assets/958890f9-1ea7-4c51-89ad-af9768d74ecb" />
+<img width="535" height="620" alt="Capture d&#39;écran 2026-01-12 180112" src="https://github.com/user-attachments/assets/f484cf8d-584a-4f2b-9aa5-682d6e35f019" />
+
+
+
 
 To verify : `netdom query fsmo`
 
